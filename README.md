@@ -20,16 +20,16 @@ For Ubuntu 20.04 or newer or Debian 11 or newer, on 64-bit Intel/AMD or ARM:
 
     curl -LJO https://randomplanet.com/download/sonobus-rp-hub-linux
     tar xzf SonoBus-RP-Hub-Linux-*.tar.gz
-    cd sonobus-hub && sudo ./install.sh
+    cd sonobus-rp-hub && sudo ./install.sh
 
 The installer checks the server, asks for a group name and passwords, opens the server's own firewall, and
-starts the hub as the `sonobus-hub` service. It then prints the public address, the outside port check result and the
+starts the hub as the `sonobus-rp-hub` service. It then prints the public address, the outside port check result and the
 web page address.
 
-- Status: `systemctl status sonobus-hub`
-- Restart: `sudo systemctl restart sonobus-hub`
-- Change group or passwords: `sudo systemctl stop sonobus-hub`, then `sudo /opt/sonobus-hub/sonobus-hub --setup`,
-  then `sudo systemctl start sonobus-hub`
+- Status: `systemctl status sonobus-rp-hub`
+- Restart: `sudo systemctl restart sonobus-rp-hub`
+- Change group or passwords: `sudo systemctl stop sonobus-rp-hub`, then `sudo /opt/sonobus-rp-hub/sonobus-rp-hub --setup`,
+  then `sudo systemctl start sonobus-rp-hub`
 - Remove: `sudo ./install.sh --uninstall` (settings and log are kept)
 
 ## Ports
@@ -49,7 +49,7 @@ address between customers, port forwarding usually won't work.
 ## More than one room on a server
 
 Each room is its own hub process with its own settings file, ports and web page, for example
-`sonobus-hub --nogui --settings-file /path/to/room2/hub_settings.json`, with different ports set in that file. A faster
+`sonobus-rp-hub --nogui --settings-file /path/to/room2/hub_settings.json`, with different ports set in that file. A faster
 server handles more rooms; latency stays best on dedicated or bare-metal CPUs.
 
 ## License
